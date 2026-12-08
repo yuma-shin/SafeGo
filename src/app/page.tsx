@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import LocationInput from "@/components/LocationInput";
 import WeatherCard from "@/components/WeatherCard";
 import JudgmentBanner from "@/components/JudgmentBanner";
@@ -148,7 +149,6 @@ export default function Home() {
     } else {
       setState((prev) => ({ ...prev, homeWarnings: null, homeError: null, homeWeather: null }));
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.home, loadWarnings]);
 
   useEffect(() => {
@@ -167,7 +167,6 @@ export default function Home() {
         officeWeather: null,
       }));
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.office, loadWarnings]);
 
   const handleSelectHome = useCallback((area: AreaEntry | null) => {
@@ -202,7 +201,7 @@ export default function Home() {
   return (
     <div className="app-shell">
       <header className="site-header anim-fade-in">
-        <a href="/" className="brand" aria-label="SafeGo ホーム">
+        <Link href="/" className="brand" aria-label="SafeGo ホーム">
           <span className="brand-symbol" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 14a11 11 0 0 1 22 0q-3 3-7 0-4 3-8 0-4 3-7 0Z" />
@@ -211,7 +210,7 @@ export default function Home() {
             </svg>
           </span>
           <span>SafeGo<span className="brand-caption">出社可否チェッカー</span></span>
-        </a>
+        </Link>
         <nav className="flex items-center gap-2" aria-label="表示とヘルプ">
           {process.env.NEXT_PUBLIC_MANUAL_URL && (
             <a

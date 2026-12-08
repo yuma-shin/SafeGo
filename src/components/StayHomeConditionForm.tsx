@@ -120,6 +120,7 @@ function WarningCodeCombobox({ selected, onChange }: ComboboxProps) {
   const skipHUIRef = useRef(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- The dropdown portal needs the mounted document.
     setIsMounted(true);
   }, []);
 

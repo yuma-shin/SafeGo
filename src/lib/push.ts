@@ -1,4 +1,4 @@
-import webPush from "web-push";
+import { sendNotification as sendWebPushNotification, setVapidDetails } from "web-push";
 import type { AlertLevel, JudgmentResult } from "@/types/jma";
 import type { StoredSubscription, NotificationPayload } from "@/types/push";
 
@@ -70,14 +70,14 @@ export async function sendNotification(
   sub: StoredSubscription,
   payload: NotificationPayload
 ): Promise<PushSendResult> {
-  webPush.setVapidDetails(
+  setVapidDetails(
     process.env.VAPID_SUBJECT ?? "mailto:admin@example.com",
     process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "",
     process.env.VAPID_PRIVATE_KEY ?? ""
   );
 
   try {
-    await webPush.sendNotification(
+    await sendWebPushNotification(
       {
         endpoint: sub.endpoint,
         keys: {

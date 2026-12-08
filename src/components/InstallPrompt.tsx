@@ -10,6 +10,7 @@ export default function InstallPrompt() {
   useEffect(() => {
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Browser capabilities are read after hydration.
     setShow(isIOS && !isStandalone);
   }, []);
 

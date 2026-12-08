@@ -169,6 +169,7 @@ export default function PushNotificationButton({ home, office }: Props) {
   const { state, subscribe, unsubscribe } = usePushNotification(home, office, pendingCondition);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- The server cannot determine the browser platform here.
     setIsIOS(/iPad|iPhone|iPod/.test(navigator.userAgent));
   }, []);
 

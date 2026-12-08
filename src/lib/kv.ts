@@ -3,7 +3,9 @@ import Redis from "ioredis";
 import type { StoredSubscription } from "@/types/push";
 import type { JudgmentResult } from "@/types/jma";
 
-const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
+const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379", {
+  lazyConnect: true,
+});
 
 const SUBSCRIPTIONS_SET_KEY = "subscriptions";
 const STALE_THRESHOLD_DAYS = 30;

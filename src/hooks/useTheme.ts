@@ -14,6 +14,7 @@ export function useTheme() {
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
     if (stored === "light" || stored === "dark") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- The saved theme is available after hydration.
       setTheme(stored);
     } else {
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
